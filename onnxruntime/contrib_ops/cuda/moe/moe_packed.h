@@ -123,9 +123,12 @@ struct MoEPackedL2Prefetch {
   cudaEvent_t join{};
 };
 
-enum class MoEPackedWorkspaceMode { FullDispatch, GroupTiles };
+enum class MoEPackedWorkspaceMode {
+  FullDispatch,
+  GroupTiles,
+};
 Status GetMoEPackedWorkspaceBytes(const MoEPackedParams& params, size_t elem_bytes,
-                                 MoEPackedWorkspaceMode mode, size_t& workspace_bytes);
+                                  MoEPackedWorkspaceMode mode, size_t& workspace_bytes);
 
 Status GetMoEPackedBf16KernelSupport(int device_id, bool& supported);
 
